@@ -24,7 +24,9 @@ import settings_store as store
 from bambu_cloud import AuthError, BambuCloud, LoginState, Session, StatusStream
 from printer_state import AlertTracker, PowerHistory, PrinterState, estimate_power, fmt_minutes
 
-HERE = Path(__file__).resolve().parent
+# In the packaged .exe, bundled files are unpacked to sys._MEIPASS.
+FROZEN = getattr(sys, "frozen", False)
+HERE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_NAME = "BambuDeskWidget"
 HISTORY_FILE = store.APP_DIR / "power_history.json"
@@ -326,8 +328,11 @@ def startup_enabled() -> bool:
 
 
 def set_startup(enabled: bool) -> None:
-    pyw = Path(sys.executable).with_name("pythonw.exe")
-    cmd = f'"{pyw if pyw.exists() else sys.executable}" "{HERE / "app.py"}"'
+    if FROZEN:
+        cmd = f'"{sys.executable}"'
+    else:
+        pyw = Path(sys.executable).with_name("pythonw.exe")
+        cmd = f'"{pyw if pyw.exists() else sys.executable}" "{HERE / "app.py"}"'
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
         if enabled:
             winreg.SetValueEx(k, RUN_NAME, 0, winreg.REG_SZ, cmd)

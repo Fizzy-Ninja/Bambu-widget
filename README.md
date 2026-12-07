@@ -13,13 +13,22 @@ A small always-on-top desktop window with live stats for your Bambu Lab printer 
 - **Alerts:** HMS error codes (click one to open it in the Bambu wiki), plus Windows notifications when a print starts, finishes, pauses or fails, or when a new error appears
 
 ## Install
+
+### Easiest: download the app
+1. Go to [**Releases**](https://github.com/Fizzy-Ninja/Bambu-widget/releases/latest) and download **BambuDeskWidget.exe**.
+2. Run it. It's not code-signed, so Windows SmartScreen may warn you the first time: click **More info › Run anyway**.
+3. Sign in with your Bambu Lab email and password. If Bambu emails you a code, or you use an authenticator app, the widget asks for the code next.
+
+No Python needed. Put the exe wherever you like (for example `Documents\BambuDeskWidget`) before turning on **Start with Windows**, since that setting remembers where the exe is.
+
+### From source
 1. You need Python 3.10 or newer ([python.org](https://www.python.org/downloads/)).
 2. Download this repo (**Code › Download ZIP**, then unzip it) or `git clone` it.
 3. In that folder, run:
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
-4. Sign in with your Bambu Lab email and password. If Bambu emails you a code, or you use an authenticator app, the widget asks for the code next.
+4. Sign in as above.
 
 Signed up with Google or Apple? Set a password first in Bambu Handy: **Account Security › Change Password**.
 
@@ -43,6 +52,7 @@ Signed up with Google or Apple? Set a password first in Bambu Handy: **Account S
 - `python app.py --demo` runs it with fake X2D data, with no account needed.
 - `python app.py --debug` opens the web inspector.
 - `ui/index.html` holds all the styling. Opened in a browser on its own, it shows sample data.
+- Publishing a GitHub release builds `BambuDeskWidget.exe` with PyInstaller and attaches it (`.github/workflows/release.yml`).
 
 ## License
 MIT. See [LICENSE](LICENSE). This is an unofficial project and isn't affiliated with Bambu Lab.
